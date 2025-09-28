@@ -31,6 +31,7 @@ using Microsoft.CodeAnalysis.Test.Utilities;
 using Microsoft.CodeAnalysis.Testing;
 using Microsoft.CodeAnalysis.Text;
 using Microsoft.CodeAnalysis.UnitTests;
+using Microsoft.VisualStudio.Composition;
 using Newtonsoft.Json.Linq;
 using Roslyn.Test.Utilities;
 using Roslyn.Utilities;
@@ -72,7 +73,6 @@ public abstract partial class AbstractCodeActionOrUserDiagnosticTest_NoEditor<
         internal readonly CodeActionPriority? priority;
         internal readonly bool retainNonFixableDiagnostics;
         internal readonly bool includeDiagnosticsOutsideSelection;
-        internal readonly bool includeNonLocalDocumentDiagnostics;
         internal readonly string title;
         internal readonly bool treatPositionIndicatorsAsCode;
 
@@ -89,7 +89,6 @@ public abstract partial class AbstractCodeActionOrUserDiagnosticTest_NoEditor<
             string title = null,
             TestHost testHost = TestHost.OutOfProcess,
             string workspaceKind = null,
-            bool includeNonLocalDocumentDiagnostics = false,
             bool treatPositionIndicatorsAsCode = false)
         {
             this.parseOptions = parseOptions;
@@ -104,41 +103,37 @@ public abstract partial class AbstractCodeActionOrUserDiagnosticTest_NoEditor<
             this.title = title;
             this.testHost = testHost;
             this.workspaceKind = workspaceKind;
-            this.includeNonLocalDocumentDiagnostics = includeNonLocalDocumentDiagnostics;
             this.treatPositionIndicatorsAsCode = treatPositionIndicatorsAsCode;
         }
 
         public static readonly TestParameters Default = new(parseOptions: null);
 
         public TestParameters WithParseOptions(ParseOptions parseOptions)
-            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, includeNonLocalDocumentDiagnostics, treatPositionIndicatorsAsCode);
+            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, treatPositionIndicatorsAsCode);
 
         public TestParameters WithCompilationOptions(CompilationOptions compilationOptions)
-            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, includeNonLocalDocumentDiagnostics, treatPositionIndicatorsAsCode);
+            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, treatPositionIndicatorsAsCode);
 
         internal TestParameters WithOptions(OptionsCollectionAlias options)
-            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, includeNonLocalDocumentDiagnostics, treatPositionIndicatorsAsCode);
+            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, treatPositionIndicatorsAsCode);
 
         internal TestParameters WithGlobalOptions(OptionsCollectionAlias globalOptions)
-            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, includeNonLocalDocumentDiagnostics, treatPositionIndicatorsAsCode);
+            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, treatPositionIndicatorsAsCode);
 
         public TestParameters WithFixProviderData(object fixProviderData)
-            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, includeNonLocalDocumentDiagnostics, treatPositionIndicatorsAsCode);
+            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, treatPositionIndicatorsAsCode);
 
         public TestParameters WithIndex(int index)
-            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, includeNonLocalDocumentDiagnostics, treatPositionIndicatorsAsCode);
+            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, treatPositionIndicatorsAsCode);
 
         public TestParameters WithRetainNonFixableDiagnostics(bool retainNonFixableDiagnostics)
-            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, includeNonLocalDocumentDiagnostics, treatPositionIndicatorsAsCode);
+            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, treatPositionIndicatorsAsCode);
 
         public TestParameters WithIncludeDiagnosticsOutsideSelection(bool includeDiagnosticsOutsideSelection)
-            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, includeNonLocalDocumentDiagnostics, treatPositionIndicatorsAsCode);
+            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, treatPositionIndicatorsAsCode);
 
         public TestParameters WithWorkspaceKind(string workspaceKind)
-            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, includeNonLocalDocumentDiagnostics, treatPositionIndicatorsAsCode);
-
-        public TestParameters WithIncludeNonLocalDocumentDiagnostics(bool includeNonLocalDocumentDiagnostics)
-            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, includeNonLocalDocumentDiagnostics, treatPositionIndicatorsAsCode);
+            => new(parseOptions, compilationOptions, options, globalOptions, fixProviderData, index, priority, retainNonFixableDiagnostics, includeDiagnosticsOutsideSelection, title, testHost, workspaceKind, treatPositionIndicatorsAsCode);
     }
 
 #pragma warning disable IDE0052 // Remove unread private members (unused when CODE_STYLE is set)
@@ -148,7 +143,7 @@ public abstract partial class AbstractCodeActionOrUserDiagnosticTest_NoEditor<
     private const string AutoGeneratedAnalyzerConfigHeader = @"# auto-generated .editorconfig for code style options";
 
     protected internal abstract string GetLanguage();
-    protected ParenthesesOptionsProvider ParenthesesOptionsProvider => new ParenthesesOptionsProvider(this.GetLanguage());
+    protected ParenthesesOptionsProvider ParenthesesOptionsProvider => new(this.GetLanguage());
     protected abstract ParseOptions GetScriptOptions();
 
     private protected virtual IDocumentServiceProvider GetDocumentServiceProvider()
@@ -604,7 +599,7 @@ public abstract partial class AbstractCodeActionOrUserDiagnosticTest_NoEditor<
         if (TestWorkspace.IsWorkspaceElement(expectedText))
         {
             var newSolutionWithLinkedFiles = await newSolution.WithMergedLinkedFileChangesAsync(oldSolution);
-            await VerifyAgainstWorkspaceDefinitionAsync(expectedText, newSolutionWithLinkedFiles, workspace.Composition);
+            await VerifyAgainstWorkspaceDefinitionAsync(expectedText, newSolutionWithLinkedFiles, workspace.ExportProvider);
             return Tuple.Create(oldSolution, newSolution);
         }
 
@@ -669,9 +664,9 @@ public abstract partial class AbstractCodeActionOrUserDiagnosticTest_NoEditor<
         return document;
     }
 
-    private static async Task VerifyAgainstWorkspaceDefinitionAsync(string expectedText, Solution newSolution, TestComposition composition)
+    private static async Task VerifyAgainstWorkspaceDefinitionAsync(string xmlDefinition, Solution newSolution, ExportProvider exportProvider)
     {
-        using var expectedWorkspace = TestWorkspace.Create(expectedText, composition: composition);
+        using var expectedWorkspace = TestWorkspace.Create(XElement.Parse(xmlDefinition), exportProvider);
         var expectedSolution = expectedWorkspace.CurrentSolution;
         Assert.Equal(expectedSolution.Projects.Count(), newSolution.Projects.Count());
         foreach (var project in newSolution.Projects)
